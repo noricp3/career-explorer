@@ -112,3 +112,7 @@
 .academic-disclaimer{font-size:11px;color:#52647e;line-height:1.65;background:#f6f8fc;padding:10px;border-radius:8px}
 .info-item p{overflow-wrap:anywhere}
 @media(max-width:600px){.info-item.inquiry-note,.info-item.academic-original{padding:9px}.academic-disclaimer{font-size:10px}}
+
+/* 大分類の意図を検索画面にも表示。すべての端末で折り返す */
+.taxonomy-helper{margin:0 0 9px;color:#53667f;font-size:11px;line-height:1.6;overflow-wrap:anywhere}
+@media(max-width:900px){.taxonomy-helper{font-size:11px;margin-top:5px}}
