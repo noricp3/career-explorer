@@ -55,11 +55,15 @@ function renderDetail(){
  const j=BY_ID.get(state.selected);
  if(!j){$('detail').innerHTML='<div class="placeholder-detail"><span>⌕</span><h2>気になる職業を選んでください</h2><p>職業を選ぶと詳細を表示します。</p></div>';return}
  const status=state.favorites.includes(j.id);
- const detailed=j.descriptionStatus==='詳細あり';
+ const detailed=Boolean(j.workDescription);
  const work=
+   `<div class="info-item ${j.factCheckedDate?'verified-note':'draft-note'}"><strong>情報の確認状況</strong><p>${j.factCheckedDate?'公的資料を参照した個別解説':'元の職業紹介文を整理した編集案（個別の事実確認前）'}</p></div>`+
    line('どんな仕事？',j.intro)+
-   (detailed && j.overview!==j.intro?line('仕事内容の詳しい説明',j.workDescription):'<div class="info-item source-note"><strong>仕事内容について</strong><p>この職業固有の紹介文を掲載しています。より詳しい作業内容は、参考資料や職業情報サイトで確認できます。</p></div>')+
-   line('仕事に関係するキーワード',j.workFocus)+
+   (detailed && j.workDescription!==j.intro?line('仕事内容の詳しい説明',j.workDescription):'<div class="info-item source-note"><strong>仕事内容について</strong><p>この職業固有の紹介文を掲載しています。より詳しい作業内容は、参考資料や職業情報サイトで確認できます。</p></div>')+
+   (j.dailyTasks?line('仕事内容に含まれる業務・活動',j.dailyTasks):'')+
+   (j.socialRole?line('社会の中での役割',j.socialRole):'')+
+   (j.requiredSkills?line('役立つ力を考えるヒント',j.requiredSkills):'')+
+   (j.dailyTasks?'':line('仕事に関係するキーワード',j.workFocus))+
    `<div class="info-item inquiry-note"><strong>調べてみよう</strong><p>この仕事では、具体的にどのような業務を担当するのだろう？ 仕事の一日の流れも調べてみよう。</p></div>`;
  const study=
    line('関連する学問の系統（検索用）',j.fields)+
@@ -67,15 +71,16 @@ function renderDetail(){
    `<div class="info-item academic-original"><strong>具体的な学問の例</strong><p>${esc(j.originalFields)}</p></div>`+
    `<div class="info-item academic-original"><strong>具体的な学部・学科の例</strong><p>${esc(j.originalFaculties)}</p></div>`+
    (j.taxonomyStatus==='要確認'?'<div class="info-item source-note"><strong>分類を確認中</strong><p>担当科目・専門分野などによって関連学問や学部が変わります。進学先は個別に確認してください。</p></div>':'')+
-   line('大学・専門学校などで学ぶ意味',j.studyValue)+
+   line('大学・専門学校などで学ぶ意味',j.studyConnection||j.studyValue)+
    `<p class="academic-disclaimer">学問25系統・学部19系統は、進路探究用に作成した暫定分類です。具体的な大学・学部名や進学可能性を限定するものではありません。</p>`;
  const route=
-   line('進路の特徴',j.pathway)+
-   line('資格・免許について（原データの概要）',j.qualification)+
-   line('進学と専門性',j.studyValue)+
+   line('主な進路ルート',j.routeDetails||j.pathway)+
+   line(j.qualificationDetail?'資格・免許の位置づけ':'資格・免許について（原データの概要）',j.qualificationDetail||j.qualification)+
+   line('進学と専門性',j.studyConnection||j.studyValue)+
    `<div class="info-item inquiry-note"><strong>進路選択のチェックポイント</strong><p>資格は法令上の必須条件？ それとも取得すると有利になるもの？ 志望する進路ごとに募集要項・資格制度を確認しよう。</p></div>`+
    line('参照情報',j.source||'職業データ・校内編集資料')+
-   (j.sourceUrl?`<div class="info-item"><a href="${esc(j.sourceUrl)}" target="_blank" rel="noopener noreferrer">参照元のデータ提供ページを開く ↗</a><p class="source-note">個別職業の詳細ページではない場合があります。</p></div>`:'');
+   (j.factCheckedDate?line('資料確認日',j.factCheckedDate):'')+
+   (j.sourceUrl?`<div class="info-item"><a href="${esc(j.sourceUrl)}" target="_blank" rel="noopener noreferrer">参照元のデータ提供ページを開く ↗</a><p class="source-note">8職種は個別職業の参照先を設定済み。その他はデータ提供ページの場合があります。</p></div>`:'');
  const tabs={work,study,route};
  $('detail').innerHTML=`<img class="detail-cover" src="${esc(j.image)}" alt="${esc(j.name)}の職業イメージ" onerror="this.style.visibility='hidden'"><div class="detail-content"><div class="detail-eyebrow">JOB PROFILE</div><span class="detail-category">${esc(j.category)}</span><h2 class="detail-title">${esc(j.name)}</h2><div class="detail-tags">${j.tags.map(t=>`<button type="button" class="detail-tag ${state.tags.includes(t)?'active':''}" data-filter-tag="${esc(t)}" aria-pressed="${state.tags.includes(t)}">#${esc(t)}</button>`).join('')}</div><div class="detail-tabs">${[['work','仕事内容'],['study','学問・学部'],['route','進路・資格']].map(([id,t])=>`<button type="button" data-detail-tab="${id}" class="${state.tab===id?'active':''}">${t}</button>`).join('')}</div><div class="detail-info">${tabs[state.tab]||work}</div></div><div class="detail-action"><button type="button" data-detail-fav="${j.id}" class="${status?'saved':''}">${status?'★ 気になる職業に登録済み':'☆ 気になる職業に追加'}</button><button class="compare-action" type="button" id="detailCompare">候補を比較する (${state.favorites.length})</button></div>`;
 }
