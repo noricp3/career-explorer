@@ -116,3 +116,6 @@
 /* 大分類の意図を検索画面にも表示。すべての端末で折り返す */
 .taxonomy-helper{margin:0 0 9px;color:#53667f;font-size:11px;line-height:1.6;overflow-wrap:anywhere}
 @media(max-width:900px){.taxonomy-helper{font-size:11px;margin-top:5px}}
+
+/* Source transparency for career-specific editorial notes */
+.draft-note{border-left:3px solid #cf9b35!important;background:#fffaf0!important}.verified-note{border-left:3px solid #3b9572!important;background:#f0faf6!important}
