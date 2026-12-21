@@ -40,7 +40,7 @@ function academicOptions(key, selectId, blankLabel){
  const sorted=[...counts.entries()].sort((a,b)=>a[0].localeCompare(b[0],'ja'));
  $(selectId).innerHTML=`<option value="">${blankLabel}</option>`+sorted.map(([name,n])=>`<option value="${esc(name)}">${esc(name)}（${n}職種）</option>`).join('');
 }
-function makeOptions(){const cats=[...new Set(JOBS.map(j=>j.category))].sort((a,b)=>a.localeCompare(b,'ja'));$('categorySelect').innerHTML='<option value="">すべてのカテゴリ</option>'+cats.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('');const tags=[...new Set(JOBS.flatMap(j=>j.tags))].sort((a,b)=>a.localeCompare(b,'ja'));$('tagSelect').innerHTML='<option value="">タグを追加</option>'+tags.map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join('');academicOptions('fields','fieldSelect','すべての学問');academicOptions('faculties','facultySelect','すべての学部・学科');$('jobTotal').textContent=JOBS.length+'職種を掲載';}
+function makeOptions(){const cats=[...new Set(JOBS.map(j=>j.category))].sort((a,b)=>a.localeCompare(b,'ja'));$('categorySelect').innerHTML='<option value="">すべてのカテゴリ</option>'+cats.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('');const tags=[...new Set(JOBS.flatMap(j=>j.tags))].sort((a,b)=>a.localeCompare(b,'ja'));$('tagSelect').innerHTML='<option value="">タグを追加</option>'+tags.map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join('');academicOptions('fields','fieldSelect','すべての学問系統');academicOptions('faculties','facultySelect','すべての学部・学科系統');$('jobTotal').textContent=JOBS.length+'職種を掲載';}
 function filtered(){const q=normal(state.query);return JOBS.filter(j=>(!state.category||j.category===state.category)&&(!state.field||academicTerms(j.fields).includes(state.field))&&(!state.faculty||academicTerms(j.faculties).includes(state.faculty))&&(!state.favoriteOnly||state.favorites.includes(j.id))&&state.tags.every(t=>j.tags.includes(t))&&(!q||[j.name,j.intro,j.overview].some(v=>normal(v).includes(q))))}
 function updateTags(){const active=$('activeTags');active.innerHTML=[...(state.field?[`<button class="active-tag academic-active" type="button" data-clear-academic="field">学問：${esc(state.field)} ×</button>`]:[]),...(state.faculty?[`<button class="active-tag academic-active" type="button" data-clear-academic="faculty">学部：${esc(state.faculty)} ×</button>`]:[]),...state.tags.map(t=>`<button class="active-tag" data-remove-tag="${esc(t)}" type="button">#${esc(t)} ×</button>`)].join('')||'<span class="muted">選択中のタグ・学問・学部はありません。</span>';}
 function setFilters(reset=true){if(reset)state.pageNumber=1;updateTags();renderJobs()}
@@ -62,12 +62,13 @@ function renderDetail(){
    line('仕事に関係するキーワード',j.workFocus)+
    `<div class="info-item inquiry-note"><strong>調べてみよう</strong><p>この仕事では、具体的にどのような業務を担当するのだろう？ 仕事の一日の流れも調べてみよう。</p></div>`;
  const study=
-   line('関連する学問の系統（大分類）',j.fields)+
-   line('関連する学部・学科の系統（大分類）',j.faculties)+
+   line('関連する学問の系統（検索用）',j.fields)+
+   line('関連する学部・学科の系統（検索用）',j.faculties)+
    `<div class="info-item academic-original"><strong>具体的な学問の例</strong><p>${esc(j.originalFields)}</p></div>`+
    `<div class="info-item academic-original"><strong>具体的な学部・学科の例</strong><p>${esc(j.originalFaculties)}</p></div>`+
+   (j.taxonomyStatus==='要確認'?'<div class="info-item source-note"><strong>分類を確認中</strong><p>担当科目・専門分野などによって関連学問や学部が変わります。進学先は個別に確認してください。</p></div>':'')+
    line('大学・専門学校などで学ぶ意味',j.studyValue)+
-   `<p class="academic-disclaimer">学問・学部の系統は検索用の編集分類です。実際の学部名や、卒業後に就ける職業を限定するものではありません。</p>`;
+   `<p class="academic-disclaimer">学問25系統・学部19系統は、進路探究用に作成した暫定分類です。具体的な大学・学部名や進学可能性を限定するものではありません。</p>`;
  const route=
    line('進路の特徴',j.pathway)+
    line('資格・免許について（原データの概要）',j.qualification)+
