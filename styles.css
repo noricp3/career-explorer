@@ -104,3 +104,11 @@
 @media(max-width:1050px){.search-tools .filter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px){.search-tools .filter-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.keyword-search .field input{font-size:16px}.keyword-search-note{font-size:10px}}
 @media(max-width:370px){.search-tools .filter-grid{grid-template-columns:minmax(0,1fr)}.search-tools .filter-grid .field select{font-size:14px}}
+
+/* Phase 24: source-aware career descriptions and broad academic classifications */
+.info-item.source-note{background:#f6f9fe;border-left:3px solid #94aee2;padding:9px 11px;border-radius:6px}
+.info-item.inquiry-note{background:#f0f8f5;border-left:3px solid #55a98b;padding:10px 12px;border-radius:6px}
+.info-item.academic-original{background:#fafbff;padding:9px 10px;border:1px solid #e8edf6;border-radius:8px}
+.academic-disclaimer{font-size:11px;color:#52647e;line-height:1.65;background:#f6f8fc;padding:10px;border-radius:8px}
+.info-item p{overflow-wrap:anywhere}
+@media(max-width:600px){.info-item.inquiry-note,.info-item.academic-original{padding:9px}.academic-disclaimer{font-size:10px}}
